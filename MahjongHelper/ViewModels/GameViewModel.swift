@@ -219,6 +219,11 @@ class GameViewModel: ObservableObject {
 
         game.rounds.append(round)
 
+        // 清除所有玩家的立直状态
+        for i in 0..<game.players.count {
+            game.players[i].hasRiichi = false
+        }
+
         // 流局：本场+1，庄家听牌则连庄，否则轮庄
         let dealerTenpai = tenpaiPlayers.contains(game.players[game.currentDealer].id)
         game.honbaCount += 1

@@ -197,6 +197,7 @@ struct MainGameView: View {
         let player = game.players[index]
         let isDealer = index == game.currentDealer
         let isSelected = selectedPlayer?.id == player.id && showingActionButtons
+        let currentWind = game.currentWind(for: index)
 
         return ZStack {
             // 主卡片
@@ -218,7 +219,7 @@ struct MainGameView: View {
                 ZStack(alignment: .topTrailing) {
                     VStack(spacing: 4) {
                         HStack(spacing: 4) {
-                            Text(player.wind.displayName)
+                            Text(currentWind.displayName)
                                 .font(.system(size: 14, weight: .bold))
                             Text(player.name)
                                 .font(.system(size: 13))

@@ -83,4 +83,11 @@ struct Game: Identifiable, Codable {
     var dealerPlayer: Player {
         return players[currentDealer]
     }
+
+    // 获取玩家在当前局的实际风位（考虑庄家轮换）
+    func currentWind(for playerIndex: Int) -> Wind {
+        // 计算玩家相对于当前庄家的位置
+        let offset = (playerIndex - currentDealer + 4) % 4
+        return Wind.allCases[offset]
+    }
 }
